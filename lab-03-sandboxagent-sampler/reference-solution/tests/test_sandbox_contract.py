@@ -27,6 +27,17 @@ def test_manifest_seeds_memory_files() -> None:
     assert "memory_summary.md" in memories.children
 
 
+def test_manifest_grants_active_virtualenv_read_access() -> None:
+    import sys
+    from pathlib import Path
+
+    if not Path(sys.prefix, "pyvenv.cfg").exists():
+        return
+
+    grants = build_manifest().extra_path_grants
+    assert any(grant.path == Path(sys.prefix).as_posix() and grant.read_only for grant in grants)
+
+
 def test_sandbox_agent_has_expected_capabilities() -> None:
     agent = build_sandbox_agent()
     assert isinstance(agent, SandboxAgent)
@@ -46,7 +57,7 @@ def test_unix_local_run_config_is_configured() -> None:
 
 
 def test_memory_capability_has_explicit_layout_and_generation_models() -> None:
-    memory = build_memory_capability(model="gpt-5-mini")
+    memory = build_memory_capability(model="gpt-5.4-mini")
 
     assert isinstance(memory, Memory)
     assert isinstance(memory.layout, MemoryLayoutConfig)
@@ -55,8 +66,8 @@ def test_memory_capability_has_explicit_layout_and_generation_models() -> None:
     assert isinstance(memory.read, MemoryReadConfig)
     assert memory.read.live_update is True
     assert isinstance(memory.generate, MemoryGenerateConfig)
-    assert memory.generate.phase_one_model == "gpt-5-mini"
-    assert memory.generate.phase_two_model == "gpt-5-mini"
+    assert memory.generate.phase_one_model == "gpt-5.4-mini"
+    assert memory.generate.phase_two_model == "gpt-5.4-mini"
 
 
 def test_build_run_config_for_session_returns_sdk_run_config() -> None:
