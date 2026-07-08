@@ -7,13 +7,15 @@ from .run_config import build_run_config
 
 def build_specialists(model: str = "gpt-5.5") -> tuple[Agent, Agent]:
     billing = Agent(
-        name="Billing specialist",
+        # name="Billing specialist",  Todo: change name
+        name="billing_specialist",
         handoff_description="Owns invoice, charge, refund, and plan-price questions.",
         instructions="Resolve billing questions. Ask for invoice IDs when needed.",
         model=model,
     )
     technical = Agent(
-        name="Technical specialist",
+        # name="Technical specialist",  Todo: change name
+        name="technical_specialist",
         handoff_description="Owns bugs, errors, exports, integrations, and troubleshooting.",
         instructions="Resolve technical support questions with clear troubleshooting steps.",
         model=model,
